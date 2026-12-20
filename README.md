@@ -40,10 +40,9 @@ Birçok devlet okulunda, köy okulunda veya afet bölgesinde öğrenciler Fizik,
 * **Arka Yüz / Senkronizasyon Mimarisi:** FastAPI + SQLite (`main.py`), `syncQueue` (`sync-engine.js`)
 
 ---
-
 ## Yerel Ortamda Çalıştırma
 
 1. Repoyu klonlayın:
-   ```bash
-   git clone [https://github.com/elifbaburhan/sanal-bilim-labi.git](https://github.com/elifbaburhan/sanal-bilim-labi.git)
-   cd sanal-bilim-labi
+```bash
+git clone [https://github.com/elifbaburhan/sanal-bilim-labi.git](https://github.com/elifbaburhan/sanal-bilim-labi.git)
+cd sanal-bilim-labi
