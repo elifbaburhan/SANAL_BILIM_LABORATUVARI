@@ -1,0 +1,124 @@
+/* Tema: renk değişkenleri, Yüksek Kontrast (body.hc) ve Disleksi Dostu (body.dys) modları.
+   layout.css'ten SONRA yüklenir; modların geçersiz kılmaları burada. */
+/* ---------- 1. TEMA DEĞİŞKENLERİ (v7: yumuşak pastel · koyu teal vurgu) ---------- */
+:root{
+  /* Zemin: nane yeşili → açık mavi → lila pastel geçiş */
+  --bg:#eef5f3;
+  --bgGrad:linear-gradient(135deg,#e3f3ec 0%,#e6f0f7 48%,#ece8f6 100%);
+  --card:#ffffff; --card2:#f6f8f8; --ink:#16252b; --ink2:#3f5157; --muted:#66777d;
+  --line:#e2e8ea; --line2:#d3dcdf;
+  --pri:#1e5f61; --pri2:#164a4c; --priSoft:#e3efef; --priInk:#ffffff;
+  --acc:#d98b2b;
+  --ok:#2c7a55; --okSoft:#e3f4ea; --bad:#b83227; --badSoft:#fbe9e6; --warn:#8a5a0c; --warnSoft:#fdf3dc; --warnLine:#f1d9a0;
+  /* Branş renkleri (yumuşak ikon kutuları) */
+  --phys:#3b6fd1; --physSoft:#e5edfb; --chem:#2f9e6f; --chemSoft:#e2f4ec;
+  --bio:#7b4fc9; --bioSoft:#efe8fa; --math:#d17a1f; --mathSoft:#fcefe0;
+  --shadow:0 1px 2px rgba(22,37,43,.04),0 6px 20px rgba(22,37,43,.06);
+  --shadowHi:0 2px 4px rgba(22,37,43,.05),0 14px 32px rgba(22,37,43,.10);
+  --r:18px; --rs:12px;
+  --font:"Segoe UI",system-ui,-apple-system,Roboto,"Noto Sans","Noto Sans Arabic",Tahoma,Arial,sans-serif;
+  --mono:"Consolas","Lucida Console","Courier New",monospace;
+}
+/* Yüksek kontrast modu: siyah zemin, sarı vurgu, kalın kenarlar */
+body.hc{
+  --bg:#000; --bgGrad:none; --card:#000; --card2:#0d0d0d; --ink:#fff; --ink2:#fff; --muted:#e6e6e6; --line:#fff; --line2:#fff;
+  --pri:#ffd400; --pri2:#ffe866; --priSoft:#222; --priInk:#000; --acc:#ffd400;
+  --ok:#5cff9d; --okSoft:#002b14; --bad:#ff6b6b; --badSoft:#2b0000; --warn:#ffd400; --warnSoft:#262000; --warnLine:#ffd400;
+  --phys:#fff; --physSoft:#111; --chem:#fff; --chemSoft:#111; --bio:#fff; --bioSoft:#111; --math:#fff; --mathSoft:#111;
+  --shadow:none; --shadowHi:none;
+}
+body.hc .card, body.hc .btn, body.hc .tab, body.hc .chip{border-width:2px!important}
+body.hc a{color:#ffd400}
+body.hc .stage{background:#fff!important}
+/* Disleksi dostu mod: geniş harf/kelime/satır aralığı, sade sans-serif, krem zemin */
+body.dys{
+  font-family:Verdana,"Trebuchet MS",Tahoma,"Noto Sans",sans-serif;
+  letter-spacing:.05em; word-spacing:.2em; line-height:1.95;
+}
+body.dys:not(.hc){--bg:#f3eedf; --bgGrad:linear-gradient(135deg,#f3eedf,#efeadb); --card:#fbf8ef; --card2:#f2ecdc; --line:#e4dcc6}
+body.dys p, body.dys li{max-width:68ch}
+body.dys .lcd b{letter-spacing:.02em}
+body.hc{background-image:none}
+body.hc header.top{background:#000}
+body.dys:not(.hc) header.top{background:rgba(243,238,223,.95)}
+body.hc .chip select option{background:#000}
+body.hc .pill{color:#ffd400}
+body.hc .phptr span{background:#ffd400;color:#000}
+body.hc .role-hero{background:#111;border:2px solid #ffd400}
+body.hc .missions-toggle{background:#ffd400;color:#000}
+body.hc .sub[aria-selected="true"]{background:#ffd400;color:#000}
+body.hc .seg button[aria-pressed="true"]{background:#ffd400;color:#000}
+body.hc .score-card{background:#ffd400;color:#000}
+body.hc .hl-badge{color:#000}
+body.hc .landing{background:var(--bg)}
+body.hc .role-card .ri{background:#222!important}
+body.hc .unit .btn[aria-pressed="true"]{color:#000!important}
+body.hc .ai-fab{background:#ffd400;color:#000}
+body.hc .ai-panel{border-width:2px}
+body.hc .math-modes .mm[aria-selected="true"]{color:#000}
+body.hc .math-read div{border-inline-start-color:#ffd400}
+body.hc .lab-missing .card{border:2px solid #ffd400}
+body.hc .grp[aria-current="true"]{background:#ffd400;color:#000}
+body.hc .top-search input{border:2px solid #fff;background:#000}
+body.hc .lab-card .lab-start,body.hc .btn.pri{color:#000}
+body.hc .net,body.hc .pill.wait,body.hc .pill.ok{border:2px solid currentColor}
+
+/* ===== v5: ← Geri çubuğu · Deney Listesi (sınıf seçici) · yeni laboratuvarlar ===== */
+.back-bar{margin:0 0 16px}
+/* Tam genişlikte yumuşak ← Geri düğmesi */
+.back-btn{display:flex;width:100%;justify-content:flex-start;font-weight:800;font-size:1rem;border:1px solid var(--line);color:var(--pri);background:var(--card);min-height:48px;gap:10px;border-radius:14px;box-shadow:var(--shadow);padding:10px 18px}
+.back-btn:hover{background:var(--priSoft);border-color:var(--pri)}
+.back-btn small{font-weight:600;color:var(--ink2);opacity:.85}
+.back-arr{display:inline-block;font-size:1.2em;line-height:1}
+[dir=rtl] .back-arr{transform:scaleX(-1)}
+.grade-bar{display:flex;flex-wrap:wrap;align-items:end;gap:12px 16px;margin-bottom:16px;border-inline-start:6px solid var(--pri)}
+.grade-bar .field{flex:1 1 240px;margin:0}
+.grade-bar select{font-size:1.15rem;font-weight:800;min-height:48px}
+.lab-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media (max-width:1000px){.lab-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.lab-cards{grid-template-columns:1fr}}
+.lab-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow);transition:box-shadow .2s,transform .2s}
+.lab-card:hover{box-shadow:var(--shadowHi);transform:translateY(-2px)}
+.lab-card h4{margin:0;font-size:1.12rem;font-weight:800;color:var(--ink)}
+.lab-card p{margin:0;flex:1;font-size:.92rem}
+.lab-card .btn{align-self:flex-start}
+.lab-card .tags{display:flex;flex-wrap:wrap;gap:6px}
+.lab-empty{padding:16px;background:var(--card);border-radius:var(--r);border:1px dashed var(--line)}
+.stage canvas{display:block;width:100%;height:auto;max-width:100%;border-radius:10px;background:var(--card2)}
+.info.ok{border-inline-start:5px solid var(--ok);padding:10px 12px;border-radius:8px;background:var(--card)}
+.info.warn{border-inline-start:5px solid var(--warn);padding:10px 12px;border-radius:8px;background:var(--card)}
+.rate-bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.rate-bar span{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+body.hc .back-btn{border-color:#ffd400;color:#ffd400;background:#000}
+body.hc .lab-card{border:2px solid #ffd400}
+
+/* ===== v6: Deney Listesi kartları (branş · ad · amaç · durum · Deneyi Başlat) ===== */
+.grade-bar{background:var(--card);border-radius:var(--r);padding:16px 20px;box-shadow:var(--shadow);border:1px solid var(--line);border-inline-start:6px solid var(--pri)}
+.grade-bar h3{flex:1 1 100%;margin:0}
+.grade-pick{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.9rem}
+.grade-bar .grade-pick select{font-size:.95rem;font-weight:700;min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card2);color:var(--ink)}
+/* Branş etiketi: yumuşak renkli hap (kartın üst şeridi yerine) */
+.lab-card .br-pill{background:var(--physSoft);color:var(--phys);font-size:.8rem;padding:4px 11px}
+.lab-card.br-chem .br-pill{background:var(--chemSoft);color:var(--chem)}
+.lab-card.br-bio .br-pill{background:var(--bioSoft);color:var(--bio)}
+.lab-card.br-math .br-pill{background:var(--mathSoft);color:var(--math)}
+.lab-card .lab-aim{color:var(--ink2)}
+.lab-status.is-new{background:var(--warnSoft);color:var(--warn);border:1px solid var(--warnLine)}
+.lab-status.is-done{background:var(--okSoft);color:var(--ok);border:1px solid #bfe3cd}
+/* Tam genişlikte koyu teal aksiyon düğmesi: ◆ … ▶ */
+.lab-card .lab-start{align-self:stretch;justify-content:space-between;font-size:1rem;min-height:50px;border-radius:14px;padding:12px 18px}
+.lab-card .lab-start::after{content:"▶";font-size:.8em;opacity:.9}
+[dir=rtl] .lab-card .lab-start::after{content:"◀"}
+.labs-more{margin-top:16px}
+.labs-more summary{cursor:pointer;font-weight:800}
+.labs-more .btn-row{margin-top:10px}
+.back-btn{font-size:1.05rem}
+
+/* ===== v11: Deney Labı kartı — branş renginde üst şerit, ◆ deney adı ▶, altta kaynak bağlantısı ===== */
+.lab-card{border-top:4px solid var(--phys)}
+.lab-card.br-chem{border-top-color:var(--chem)} .lab-card.br-bio{border-top-color:var(--bio)} .lab-card.br-math{border-top-color:var(--math)}
+.lab-card .lab-start span{text-align:start}
+.lab-card .lab-src{font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.02em;color:var(--pri);text-decoration:underline;text-underline-offset:3px}
+body.hc .lab-card{border-top-color:#ffd400}
+body.hc .course,body.hc .unit-back{border:2px solid #fff}
+.back-btn.unit-back{justify-content:center;font-size:.92rem;min-height:40px;box-shadow:none}

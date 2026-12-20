@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr" data-booting>
+<head>
+<meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=3c0a7e97-d95c-4ff9-a83e-0d8a92943ba6
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1e5f61">
+<meta name="description" content="Engelsiz Laboratuvar — laboratuvarı olmayan okullar için ücretsiz, çevrimdışı çalışan fizik, kimya, biyoloji ve matematik deneyleri.">
+<!-- İsteğe bağlı hata izleme: Sentry DSN'i buraya yazın (boşsa hatalar yalnızca cihazda, IndexedDB'de tutulur) -->
+<meta name="sentry-dsn" content="">
+<title>Sanal Laboratuvar — Herkes için bilim, her yerde</title>
+<!--
+  ============================================================
+   ENGELSİZ LABORATUVAR / SANAL BİLİM LABI — modüler ES6 sürümü
+   - Harici kütüphane, CDN, font veya görsel YOK.
+   - ES modülleri file:// ile AÇILMAZ: yerel sunucu (python -m http.server)
+     ya da herhangi bir statik barındırma gerekir. İlk açılıştan sonra
+     sw.js sayesinde tamamen çevrimdışı çalışır.
+   - Yapı: styles/ (tema + düzen) · js/core (db, i18n, tts, telemetri…)
+     · js/modules (laboratuvarlar ve ekosistem modülleri) · js/app.js (giriş)
+   - Sürüm kontrollü müfredat: ./version.json + ./mufredat.json
+  ============================================================
+-->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6f73'/%3E%3Cpath d='M26 12h12v4h-2v12l12 20c2 3 0 7-4 7H20c-4 0-6-4-4-7l12-20V16h-2z' fill='%23f6f9fa'/%3E%3Cpath d='M20 42h24l3 6c1 2 0 3-2 3H19c-2 0-3-1-2-3z' fill='%23d98b2b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles/layout.css">
+<link rel="stylesheet" href="styles/theme.css">
+<script>if(location.protocol==='file:')location.replace('./Sanal-Laboratuvar-Tam-Menu-60.html')</script><script type="module" src="js/app.js"></script>
+</head>
+<body class="land-on">
+<noscript><p style="padding:16px;font:16px system-ui">Bu laboratuvar JavaScript gerektirir. / This lab requires JavaScript.</p></noscript>
+<div id="fileWarn" hidden style="margin:16px;padding:16px;border:2px solid #b83227;border-radius:12px;background:#fbe6e3;font:16px system-ui;color:#14212b">
+  <b>Dosya doğrudan açıldı (file://).</b> Modüler sürüm bir yerel sunucuda çalışır: klasörde <code>python -m http.server 5500</code> çalıştırıp
+  <code>http://localhost:5500</code> adresini açın. İlk açılıştan sonra internetsiz de çalışır.
+</div>
+<script>if (location.protocol === "file:") document.getElementById("fileWarn").hidden = false;</script>
+<!-- ======================= ROL SEÇİMLİ GİRİŞ EKRANI ======================= -->
+<div class="landing" id="landing" role="dialog" aria-modal="true" aria-labelledby="landTitle">
+  <div class="land-top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21.5h11.6a2 2 0 0 0 1.7-3L14 9V3"/><path d="M7.5 15h9"/></svg></div>
+      <div><b data-i18n="appTitle"></b><small data-i18n="appSub"></small></div>
+    </div>
+    <label class="chip" for="landLang"><span aria-hidden="true">🌐</span><select id="landLang" name="landLang" data-i18n-aria="langLbl"><option value="tr">TR</option><option value="en">EN</option><option value="ar">AR</option><option value="ku">KU</option><option value="az">AZ</option><option value="tk">TK</option></select></label>
+    <button class="chip" type="button" id="landSpeak">🔊 <span data-i18n="btnRead"></span></button>
+    <button class="chip" type="button" id="landDys" aria-pressed="false">Aa <span class="lbl" data-i18n="a11yDys"></span></button>
+    <button class="chip" type="button" id="landHc" aria-pressed="false">◐ <span class="lbl" data-i18n="a11yHC"></span></button>
+  </div>
+  <div class="land-main">
+    <h1 id="landTitle" data-i18n="landTitle">Hoş geldin! Sen kimsin?</h1>
+    <p data-i18n="landSub">Rolünü seç; kodunla devam et ya da saniyeler içinde yeni bir kod al. Şifre, e-posta veya internet gerekmez.</p>
+    <div id="landBody" inert><div class="roles"><button class="role-card" type="button" data-lrole="student" style="--rc:#d9ebe9"><span class="ri" aria-hidden="true">🎒</span><b>Öğrenci</b><span>Deney yap, konu çalış, soru sor, rozet kazan.</span></button><button class="role-card" type="button" data-lrole="mentor" style="--rc:#fde6c8"><span class="ri" aria-hidden="true">🎓</span><b>Gönüllü Mentor</b><span>Boş 10 dakikanla bir öğrencinin sorusunu çöz.</span></button><button class="role-card" type="button" data-lrole="parent" style="--rc:#e4dcf5"><span class="ri" aria-hidden="true">🏡</span><b>Veli</b><span>Çocuğunun ilerlemesini gör, evde birlikte öğren.</span></button><button class="role-card" type="button" data-lrole="teacher" style="--rc:#dbe8fb"><span class="ri" aria-hidden="true">👩‍🏫</span><b>Öğretmen</b><span>Öğrencinin zorlandığı konuları gör, derse hazır etkinlik al.</span></button></div><p style="margin-top:16px"><button class="linkbtn" type="button" data-lact="guest">🧭 Kayıt olmadan keşfet →</button></p></div><div id="bootNotice" role="status" hidden>Giriş hazırlanıyor… <button type="button" class="btn" onclick="location.reload()">Tekrar dene</button></div><script>setTimeout(function(){if(document.getElementById("landBody").hasAttribute("inert"))document.getElementById("bootNotice").hidden=false},4000)</script>
+  </div>
+  <p class="land-foot">🔒 <span data-i18n="landFoot"></span></p>
+</div>
+
+<!-- ======================= ÜST BAR ======================= -->
+<header class="top">
+  <div class="bar">
+    <div class="brand">
+      <button hidden type="button" id="progressLink" aria-expanded="false" aria-controls="progressDrawer" data-i18n-aria="navProgress"><span data-i18n="navProgress"></span></button>
+      <div class="logo" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21.5h11.6a2 2 0 0 0 1.7-3L14 9V3"/><path d="M7.5 15h9"/></svg>
+      </div>
+      <div class="brandInfo"><b data-i18n="appTitle"></b>
+        <details id="labStatus"><summary data-i18n="labStatusLabel"></summary>
+          <div class="statusBody">      <span class="net" id="netBadge" role="status" aria-live="polite"><span class="pulse"></span><span id="netText" class="statusValue"></span></span>
+      <!-- Müfredat sürümü (ör. "Müfredat v2026.1.0 • Güncel") -->
+      <span class="chip cur-badge" id="curBadge" role="status"><span aria-hidden="true">📚</span><span id="curText" class="statusValue"></span></span>
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <!-- Ortada yuvarlatılmış arama kutusu: js/modules/search.js (üniteler · deneyler · asistana sor) -->
+    <div class="top-search" role="search">
+      <span class="ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+      <input type="search" id="topSearch" name="topSearch" placeholder="Ders, ünite, deney veya soru ara..." data-i18n-ph="searchPh" data-i18n-aria="searchPh" autocomplete="off">
+    </div>
+    <!-- Sağ köşe kompakt araç çubuğu -->
+    <div class="tools" role="toolbar" data-i18n-aria="a11yTitle">
+      <label class="chip" for="langSel"><span aria-hidden="true">🌐</span><span class="sr" data-i18n="langLbl"></span>
+        <select id="langSel" name="langSel" data-i18n-aria="langLbl">
+          <option value="tr">TR</option>
+          <option value="en">EN</option>
+          <option value="ar">AR</option>
+          <option value="ku">KU</option>
+          <option value="az">AZ</option>
+          <option value="tk">TK</option>
+        </select>
+      </label>
+      <div class="dd">
+        <button class="chip" id="a11yBtn" type="button" aria-expanded="false" aria-controls="a11yMenu"><span aria-hidden="true">♿</span><span class="lbl" data-i18n="a11yMenu"></span><span aria-hidden="true">▾</span></button>
+        <div class="dd-menu" id="a11yMenu" hidden>
+          <button class="dd-item" id="ttsBtn" type="button" aria-pressed="false"><span aria-hidden="true">🔊</span><span id="ttsLbl"></span></button>
+          <button class="dd-item" id="dysBtn" type="button" aria-pressed="false"><span aria-hidden="true">Aa</span><span data-i18n="a11yDys"></span><i class="sw" aria-hidden="true"></i></button>
+          <button class="dd-item" id="hcBtn" type="button" aria-pressed="false"><span aria-hidden="true">◐</span><span data-i18n="a11yHC"></span><i class="sw" aria-hidden="true"></i></button>
+        </div>
+      </div>
+      <div id="accountMenu"><button class="chip" id="profileBtn" aria-expanded="false" aria-controls="accountOptions" type="button"><span id="profileIcon" aria-hidden="true"></span><span class="who"><b id="profileLbl"></b><small id="profileRole"></small></span><span aria-hidden="true">▾</span></button>
+        <div class="dd-menu" id="accountOptions" hidden>
+          <button type="button" id="logoutAction" class="dd-item"><span aria-hidden="true">↪</span><span data-i18n="logoutLabel"></span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Ana gruplar: ortalanmış hap (pill) sekmeler -->
+  <div class="bar navbar">
+    <nav class="groups" data-i18n-aria="appTitle">
+      <button class="grp" type="button" data-grp="lab">🔬 <span data-i18n="grpLab"></span></button>
+      <button class="grp" type="button" data-grp="eco">🤝 <span data-i18n="grpEco"></span></button>
+      <button class="grp" type="button" data-grp="me">🧭 <span data-i18n="grpMe"></span></button>
+    </nav>
+  </div>
+  <!-- Seçili grubun alt sekmeleri (pill) -->
+  <div class="bar subbar" id="subbar"><nav class="subtabs" id="subtabs" role="tablist"></nav></div>
+</header>
+    <aside id="progressDrawer" hidden aria-labelledby="drawerHeading">
+      <div class="drawerHead"><b id="drawerHeading" data-i18n="navProgress"></b><button type="button" class="btn small" id="drawerClose" data-i18n-aria="close">✕</button></div>
+      <div id="drawerSummary"></div>
+      <button class="btn pri" type="button" id="allProgress"><span data-i18n="allProgressLabel"></span><span aria-hidden="true"> →</span></button>
+      <footer id="drawerFoot"></footer>
+    </aside>
+
+<div id="toasts" aria-live="polite"></div>
+
+<main>
+<!-- ← Geri: birim detayı / PDF çalışma alanı / deney ekranlarından önceki ekrana (sayfa yenilemeden) -->
+<div class="back-bar" id="backBar" hidden><button class="btn back-btn" type="button" id="backBtn"><span class="back-arr" aria-hidden="true">←</span> <span id="backLbl" data-i18n="btnBack"></span> <small id="backTo"></small></button></div>
+<!-- Deney Listesi (sınıf seçici) -->
+<section id="panel-labs" role="tabpanel" hidden data-module="lab-list"></section>
+<!-- ======================= 1. FİZİK ======================= -->
+<section id="panel-phys" role="tabpanel" aria-labelledby="tab-phys" data-module="lab-physics"></section>
+
+<!-- ======================= 2. KİMYA ======================= -->
+<section id="panel-chem" role="tabpanel" aria-labelledby="tab-chem" hidden data-module="lab-chemistry"></section>
+
+<!-- ======================= 3. AÇIK EĞİTİM KAYNAKLARI ======================= -->
+<section id="panel-lib" role="tabpanel" aria-labelledby="tab-lib" hidden data-module="resources"></section>
+
+<!-- ======================= 4. HATA AVI & DİJİTAL GÜVENLİK ======================= -->
+<section id="panel-bugs" role="tabpanel" hidden data-module="error-hunt"></section>
+
+<!-- ======================= 5. SORU-KÖPRÜ ======================= -->
+<section id="panel-bridge" role="tabpanel" hidden data-module="soru-kopru"></section>
+
+<!-- ======================= 6. VELİ & EVDE DESTEK KÖŞESİ ======================= -->
+<section id="panel-parent" role="tabpanel" hidden data-module="parent-guide"></section>
+
+<!-- ======================= 7. HARİTAM: ÖĞRENME YOLCULUĞUM ======================= -->
+<section id="panel-map" role="tabpanel" hidden data-module="progress-map"></section>
+<!-- ======================= BİYOLOJİ: SANAL MİKROSKOP ======================= -->
+<section id="panel-bio" role="tabpanel" hidden data-module="lab-biology"></section>
+
+<!-- ======================= ÖĞRENCİ ANA SAYFASI (MEB müfredatı) ======================= -->
+<section id="panel-home" role="tabpanel" hidden data-module="student-home"></section>
+
+<!-- ======================= MATEMATİK LABI (saf canvas grafik aracı) ======================= -->
+<section id="panel-math" role="tabpanel" hidden data-module="lab-math"></section>
+
+<!-- ======================= ÖĞRETMEN PANELİ ======================= -->
+<section id="panel-teacher" role="tabpanel" hidden data-module="teacher-panel"></section>
+<section id="panel-force" role="tabpanel" hidden data-module="lab-force"></section>
+<section id="panel-solution" role="tabpanel" hidden data-module="lab-solution"></section>
+<section id="panel-photo" role="tabpanel" hidden data-module="lab-photo"></section>
+<section id="panel-mentor" role="tabpanel" hidden data-module="soru-kopru"></section>
+</main>
+
+<footer data-i18n="footer"></footer>
+
+<!-- ======================= GÖREVLER PANELİ ======================= -->
+<aside class="missions" id="missions">
+  <button class="btn missions-toggle" type="button" id="missionsToggle" aria-expanded="false" aria-controls="missionsBody">
+    <span>🎯 <span data-i18n="tasksTitle"></span></span><span class="pill" id="mProg"></span>
+  </button>
+  <div class="missions-body" id="missionsBody" hidden>
+    <p class="muted" style="margin:0 0 6px;font-size:.85rem" data-i18n="tasksHint"></p>
+    <div id="missionList"></div>
+    <button class="btn small ghost" type="button" id="resetMissions" style="margin-top:8px">↺ <span data-i18n="resetMissions"></span></button>
+  </div>
+</aside>
+
+<!-- ======================= AKILLI ASİSTAN (sağ alt) ======================= -->
+<div class="ai-dock" id="aiDock">
+  <section class="ai-panel" id="aiPanel" hidden aria-labelledby="aiTitle">
+    <header class="ai-head">
+      <div class="ai-tt"><b id="aiTitle">✨ <span data-i18n="aiTitle"></span></b><span class="ai-mode" id="aiMode" role="status" aria-live="polite"></span></div>
+      <button class="ai-ib" id="aiSpeak" type="button" data-i18n-aria="aiListen">🔊</button>
+      <button class="ai-ib" id="aiGear" type="button" aria-expanded="false" aria-controls="aiSet" data-i18n-aria="aiSettings">⚙️</button>
+      <button class="ai-ib" id="aiClose" type="button" data-i18n-aria="close">✕</button>
+    </header>
+    <form class="ai-set" id="aiSet" hidden autocomplete="off">
+      <label class="field" for="aiApi"><span data-i18n="aiApiLbl"></span><input id="aiApi" name="aiApi" type="url" dir="ltr" placeholder="http://localhost:8000/api/ask"></label>
+      <small class="muted" data-i18n="aiApiHint"></small>
+      <div class="btn-row"><button class="btn small pri" type="submit" data-i18n="aiSave"></button><button class="btn small ghost" type="button" id="aiApiClear" data-i18n="aiClear"></button></div>
+    </form>
+    <div class="ai-log" id="aiLog" role="log" aria-live="polite"></div>
+    <div class="ai-ex" id="aiEx"></div>
+    <form class="ai-form" id="aiForm" autocomplete="off">
+      <textarea id="aiQ" name="aiQ" rows="2" maxlength="500" data-i18n-ph="aiPh" data-i18n-aria="aiPh"></textarea>
+      <button class="btn pri" type="submit" data-i18n="aiSend"></button>
+    </form>
+    <footer class="ai-foot" id="aiFoot"></footer>
+  </section>
+  <button class="ai-fab" id="aiFab" type="button" aria-expanded="false" aria-controls="aiPanel"><span aria-hidden="true">✨</span><span data-i18n="aiTitle"></span></button>
+</div>
+
+<!-- ======================= MODAL (Rol model / Föy) ======================= -->
+<div class="overlay" id="overlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h2 id="modalTitle"></h2>
+      <button class="btn small" type="button" id="modalSpeak">🔊 <span data-i18n="btnRead"></span></button>
+      <button class="btn small" type="button" id="modalClose" data-i18n-aria="close">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<div id="printArea"></div>
+</body>
+</html>
+
